@@ -1,1 +1,427 @@
-<!doctype html>`n<html lang="en">`n<head>`n  <meta charset="utf-8">`n  <meta name="viewport" content="width=device-width, initial-scale=1">`n  <title>Hello, world!</title>`n</head>`n<body>`n  <h1>Hello, world!</h1>`n</body>`n</html>
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#efefee">
+  <meta name="description" content="Welcome to Shalen Mathew's world. Explore MovieFlix, Quotes App, and more projects.">
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Shalen Mathew" />
+  <title>Shalen Mathew | App Developer</title>
+  <link rel="canonical" href="https://shalenmathew.github.io/" />
+  <link rel="icon" type="image/png" href="./asset/favicon-rounded.png">
+  <link rel="apple-touch-icon" href="./asset/favicon_2.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Shalen Mathew" />
+  <meta property="og:title" content="Shalen Mathew | App Developer" />
+  <meta property="og:description" content="Welcome to Shalen Mathew's world. Explore MovieFlix, Quotes App, and more projects." />
+  <meta property="og:url" content="https://shalenmathew.github.io/" />
+  <meta property="og:image" content="https://shalenmathew.github.io/asset/social-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Shalen Mathew — app developer. Explore Portfolio, MovieFlix, and Quotes App." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Shalen Mathew | App Developer" />
+  <meta name="twitter:description" content="Welcome to Shalen Mathew's world. Explore MovieFlix, Quotes App, and more projects." />
+  <meta name="twitter:image" content="https://shalenmathew.github.io/asset/social-preview.png" />
+  <meta name="twitter:creator" content="@shalenMathew" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: "MySolidGraffiti";
+      src: url("./font/Sprite%20Graffiti.otf") format("opentype");
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light;
+      --paper: #efefee;
+      --ink: #3a3a3a;
+      --red: #d04033;
+      --support: #4d4d4d;
+      --muted: #6a6a6a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 96px));
+      min-height: 100vh;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(340px, .9fr);
+      align-items: center;
+      gap: 88px;
+      padding: 64px 0;
+    }
+
+    .eyebrow {
+      margin: 0 0 24px;
+      color: var(--red);
+      font: 26px/1.2 "MySolidGraffiti", Impact, sans-serif;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 650px;
+      margin: 0;
+      font: clamp(58px, 7vw, 98px)/.98 "MySolidGraffiti", Impact, sans-serif;
+      color: var(--red);
+      letter-spacing: -.025em;
+      text-transform: uppercase;
+    }
+
+    .name {
+      margin: 24px 0 48px;
+      color: var(--ink);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .projects {
+      display: grid;
+      gap: 14px;
+      max-width: 520px;
+    }
+
+    .project-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 76px;
+      padding: 18px 22px;
+      border: 2px solid var(--red);
+      border-radius: 18px;
+      color: var(--ink);
+      text-decoration: none;
+      background: rgba(255, 255, 255, .28);
+      transition: color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease;
+    }
+
+    .project-link:hover,
+    .project-link:focus-visible {
+      color: #fff;
+      background: var(--red);
+      transform: translateX(5px);
+      box-shadow: 0 10px 24px rgba(208, 64, 51, .16);
+      outline: none;
+    }
+
+    .project-title {
+      font: 26px/1.1 "MySolidGraffiti", Impact, sans-serif;
+      text-transform: uppercase;
+    }
+
+    .project-mark {
+      color: var(--red);
+      font-size: 24px;
+      transition: color .18s ease, transform .18s ease;
+    }
+
+    .web-scene {
+      position: fixed;
+      inset: 0;
+      z-index: 8;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .12s ease, visibility .12s ease;
+    }
+
+    .web-scene.is-active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .web-svg {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      overflow: visible;
+    }
+
+    .web-line {
+      fill: none;
+      stroke: var(--red);
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      filter: drop-shadow(0 2px 1px rgba(58, 58, 58, .15));
+    }
+
+    .web-scene.is-active .web-line-main {
+      animation: web-shoot .46s cubic-bezier(.2, .75, .25, 1) forwards;
+    }
+
+    .web-arrow {
+      fill: none;
+      stroke: var(--red);
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      filter: drop-shadow(0 2px 1px rgba(58, 58, 58, .15));
+    }
+
+    .web-scene.is-active .web-arrow {
+      animation: web-shoot .14s ease-out .36s forwards;
+    }
+
+    .web-hero {
+      position: absolute;
+      left: var(--hero-left, calc(100vw - 170px));
+      top: var(--hero-top, 40vh);
+      width: 250px;
+      height: 196px;
+      z-index: 1;
+      object-fit: contain;
+      transform: translateX(135%) scale(.86);
+      transform-origin: right center;
+      transition: top .18s ease-out, left .18s ease-out;
+      filter: drop-shadow(0 4px 2px rgba(58, 58, 58, .16));
+    }
+
+    .web-scene.is-active .web-hero {
+      animation: hero-pop .34s cubic-bezier(.16, 1.2, .4, 1) forwards;
+    }
+
+    @keyframes web-shoot {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes hero-pop {
+      65% { transform: translateX(7px) scale(1.04); }
+      to { transform: translateX(0) scale(1); }
+    }
+
+    .project-link:hover .project-mark,
+    .project-link:focus-visible .project-mark {
+      color: #fff;
+      transform: translate(3px, -3px);
+    }
+
+    .portrait-wrap {
+      position: relative;
+      justify-self: end;
+      width: min(100%, 430px);
+      aspect-ratio: 4 / 5;
+      padding: 18px;
+      border-radius: 44% 44% 34px 34px;
+      background: var(--red);
+      box-shadow: 20px 20px 0 rgba(208, 64, 51, .12);
+    }
+
+    .portrait {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 44% 44% 24px 24px;
+      object-fit: cover;
+      object-position: center 35%;
+      filter: saturate(.88);
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        width: min(100% - 40px, 560px);
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: calc(28px + env(safe-area-inset-top)) 0 calc(32px + env(safe-area-inset-bottom));
+      }
+      .web-scene { display: none; }
+      .welcome { text-align: center; }
+      h1 { margin-inline: auto; }
+      .portrait-wrap {
+        grid-row: 1;
+        justify-self: center;
+        width: min(46vw, 180px);
+        padding: 10px;
+        border-radius: 44% 44% 24px 24px;
+        box-shadow: 10px 10px 0 rgba(208, 64, 51, .12);
+      }
+      .portrait { border-radius: 44% 44% 18px 18px; }
+      .eyebrow { margin-bottom: 16px; font-size: 20px; }
+      h1 { font-size: clamp(46px, 12.5vw, 64px); }
+      .name { margin: 14px 0 24px; font-size: 13px; letter-spacing: .11em; }
+      .projects { width: 100%; gap: 12px; }
+      .project-link {
+        position: relative;
+        justify-content: center;
+        min-height: 68px;
+        padding: 16px 18px;
+        border-radius: 15px;
+        text-align: center;
+      }
+      .project-link:hover:not(:focus-visible) {
+        color: var(--ink);
+        background: rgba(255, 255, 255, .28);
+        transform: none;
+        box-shadow: none;
+      }
+      .project-link:hover:not(:focus-visible) .project-mark {
+        color: var(--red);
+        transform: none;
+      }
+      .project-title { font-size: 22px; }
+      .project-mark { position: absolute; right: 18px; font-size: 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .web-scene.is-active .web-line-main,
+      .web-scene.is-active .web-arrow,
+      .web-scene.is-active .web-hero {
+        animation-duration: .01ms !important;
+        animation-delay: 0s !important;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Shalen Mathew",
+    "url": "https://shalenmathew.github.io/",
+    "description": "The personal website of Shalen Mathew, featuring his apps and projects."
+  }
+  </script>
+</head>
+<body>
+  <main class="page">
+    <section class="welcome" aria-labelledby="welcome-title">
+      <p class="eyebrow">Shalen Mathew presents</p>
+      <h1 id="welcome-title">Welcome<br>to my world</h1>
+      <p class="name">Shalen Mathew · App Developer</p>
+
+      <nav class="projects" aria-label="Explore my websites">
+        <a class="project-link" href="https://shalenmathew.github.io/portfolio-website/">
+          <span class="project-title">Portfolio</span>
+          <span class="project-mark" aria-hidden="true">↗</span>
+        </a>
+        <a class="project-link" href="https://shalenmathew.github.io/movieflix/">
+          <span class="project-title">MovieFlix</span>
+          <span class="project-mark" aria-hidden="true">↗</span>
+        </a>
+        <a class="project-link" href="https://shalenmathew.github.io/quotes_app_website/">
+          <span class="project-title">Quotes App</span>
+          <span class="project-mark" aria-hidden="true">↗</span>
+        </a>
+
+      </nav>
+    </section>
+
+    <div class="portrait-wrap">
+      <img class="portrait" src="./asset/6087021016073835433.jpg" alt="Shalen Mathew">
+    </div>
+  </main>
+
+  <div class="web-scene" aria-hidden="true">
+    <svg class="web-svg" width="100%" height="100%" preserveAspectRatio="none">
+      <path class="web-line web-line-main" pathLength="1" />
+      <path class="web-arrow" pathLength="1" />
+    </svg>
+    <img class="web-hero" src="./asset/spiderman.png" alt="">
+  </div>
+
+  <script>
+    (() => {
+      const links = [...document.querySelectorAll('.project-link')];
+      const scene = document.querySelector('.web-scene');
+      const svg = document.querySelector('.web-svg');
+      const hero = document.querySelector('.web-hero');
+      const line = document.querySelector('.web-line-main');
+      const arrow = document.querySelector('.web-arrow');
+      let hovered = null;
+      let focused = null;
+      let active = null;
+
+      if (!links.length) return;
+
+      const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
+
+      function draw(link, restart = false) {
+        if (!link) {
+          scene.classList.remove('is-active');
+          active = null;
+          return;
+        }
+
+        const rect = link.getBoundingClientRect();
+        const centerY = clamp(rect.top + rect.height / 2, 12, window.innerHeight - 12);
+        const heroTop = clamp(centerY - 150, 4, window.innerHeight - 200);
+        const heroLeft = Math.max(rect.right + 24, window.innerWidth - 220);
+        const startX = heroLeft + 58;
+        const endX = clamp(rect.right + 36, 12, window.innerWidth - 12);
+        const midX = (startX + endX) / 2;
+        const startY = heroTop + 130;
+
+        svg.setAttribute('viewBox', `0 0 ${window.innerWidth} ${window.innerHeight}`);
+        hero.style.setProperty('--hero-left', `${Math.min(heroLeft, window.innerWidth - 145)}px`);
+        hero.style.setProperty('--hero-top', `${heroTop}px`);
+        line.setAttribute('d', `M ${startX} ${startY} C ${startX - 90} ${startY - 9}, ${midX + 80} ${centerY + 10}, ${midX} ${centerY + 2} S ${endX + 58} ${centerY - 7}, ${endX} ${centerY}`);
+        arrow.setAttribute('d', `M ${endX + 18} ${centerY - 10} Q ${endX + 9} ${centerY - 5} ${endX} ${centerY} Q ${endX + 10} ${centerY + 5} ${endX + 18} ${centerY + 11}`);
+
+        if (restart || active !== link) {
+          for (const stroke of [line, arrow]) {
+            stroke.style.animation = 'none';
+            void stroke.getBoundingClientRect();
+            stroke.style.animation = '';
+          }
+          scene.classList.remove('is-active');
+          void scene.getBoundingClientRect();
+          scene.classList.add('is-active');
+        }
+        active = link;
+      }
+
+      function refresh(restart = false) {
+        draw(hovered || focused, restart);
+      }
+
+      links.forEach((link) => {
+        link.addEventListener('pointerenter', (event) => {
+          if (event.pointerType === 'touch') return;
+          hovered = link;
+          refresh(true);
+        });
+        link.addEventListener('pointerleave', (event) => {
+          if (event.pointerType === 'touch') return;
+          if (hovered === link) hovered = null;
+          if (focused === link && !link.matches(':focus-visible')) focused = null;
+          refresh();
+        });
+        link.addEventListener('focus', () => {
+          focused = link.matches(':focus-visible') ? link : null;
+          refresh(true);
+        });
+        link.addEventListener('blur', () => {
+          focused = document.activeElement?.closest?.('.project-link') || null;
+          refresh();
+        });
+      });
+
+      window.addEventListener('resize', () => refresh());
+      window.addEventListener('scroll', () => refresh(), { passive: true });
+    })();
+  </script>
+</body>
+</html>
